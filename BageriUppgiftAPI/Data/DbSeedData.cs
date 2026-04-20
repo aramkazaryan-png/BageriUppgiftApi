@@ -8,14 +8,14 @@ public static class SeedData
     {
         if (context.Suppliers.Any()) return;
 
-        // ── Suppliers ──────────────────────────────────────
-        var s1 = new Supplier { Name = "BageriLeverantor AB", Address = "Storgatan 1",     ContactPerson = "Anna Svensson", Phone = "070-1112223", Email = "anna@leverantor.se" };
-        var s2 = new Supplier { Name = "KvalitetsRaw Ltd",    Address = "Industriområdet 3", ContactPerson = "Erik Karlsson",  Phone = "070-3334445", Email = "erik@kvalitet.se" };
-        var s3 = new Supplier { Name = "GrossistKungen",       Address = "Lagervägen 5",    ContactPerson = "Maja Lind",      Phone = "070-5556667", Email = "maja@grossist.se" };
+
+        var s1 = new Supplier { Name = "BageriLeverantor AB", Address = "Storgatan 1", ContactPerson = "Anna Svensson", Phone = "070-1112223", Email = "anna@leverantor.se" };
+        var s2 = new Supplier { Name = "KvalitetsRaw Ltd", Address = "Industriområdet 3", ContactPerson = "Erik Karlsson", Phone = "070-3334445", Email = "erik@kvalitet.se" };
+        var s3 = new Supplier { Name = "GrossistKungen", Address = "Lagervägen 5", ContactPerson = "Maja Lind", Phone = "070-5556667", Email = "maja@grossist.se" };
 
         context.Suppliers.AddRange(s1, s2, s3);
 
-        // ── Raw materials ──────────────────────────────────
+
         var rm1 = new RawMaterial { ArticleNo = "RM001", Name = "Vetemjöl" };
         var rm2 = new RawMaterial { ArticleNo = "RM002", Name = "Socker" };
         var rm3 = new RawMaterial { ArticleNo = "RM003", Name = "Smör" };
@@ -24,7 +24,7 @@ public static class SeedData
 
         context.RawMaterials.AddRange(rm1, rm2, rm3, rm4, rm5);
 
-        // ── SupplierSupply ─────────────────────────────────
+
         context.SupplierSupplies.AddRange(
             new SupplierSupply { Supplier = s1, RawMaterial = rm1, PricePerKg = 8.50 },
             new SupplierSupply { Supplier = s1, RawMaterial = rm2, PricePerKg = 10.00 },
@@ -35,14 +35,14 @@ public static class SeedData
             new SupplierSupply { Supplier = s3, RawMaterial = rm5, PricePerKg = 6.00 }
         );
 
-        // ── Products ───────────────────────────────────────
+
         var p1 = new Product { Name = "Kanelbulle", Description = "Saftig kanelbulle" };
-        var p2 = new Product { Name = "Lantbröd",   Description = "Stort lantbröd" };
-        var p3 = new Product { Name = "Smörkaka",   Description = "Kaka med rikligt smör" };
+        var p2 = new Product { Name = "Lantbröd", Description = "Stort lantbröd" };
+        var p3 = new Product { Name = "Smörkaka", Description = "Kaka med rikligt smör" };
 
         context.Products.AddRange(p1, p2, p3);
 
-        // ── RecipeIngredients ──────────────────────────────
+
         context.RecipeIngredients.AddRange(
             new RecipeIngredient { Product = p1, RawMaterial = rm1, QtyKg = 0.25 },
             new RecipeIngredient { Product = p1, RawMaterial = rm2, QtyKg = 0.05 },
@@ -55,7 +55,7 @@ public static class SeedData
             new RecipeIngredient { Product = p3, RawMaterial = rm2, QtyKg = 0.08 }
         );
 
-        // ── Purchases (triggers inventory update manually in code) ──
+
         var purchases = new List<Purchase>
         {
             new Purchase { PurchaseDate = "2025-11-10", Supplier = s1, RawMaterial = rm1, QtyKg = 50, PricePerKg = 8.5 },
@@ -66,7 +66,7 @@ public static class SeedData
 
         context.Purchases.AddRange(purchases);
 
-        // ── Inventory (based on purchase totals) ──────────
+
         context.Inventories.AddRange(
             new Inventory { RawMaterial = rm1, QuantityKg = 50 },
             new Inventory { RawMaterial = rm2, QuantityKg = 30 },
